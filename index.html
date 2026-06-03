@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NKQ88KBL');</script>
+<!-- End Google Tag Manager -->
+  
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mariage – Julie & Franck</title>
+  <meta name="description" content="Mariage de Julie & Franck — date, lieu, RSVP, informations et hébergements." />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mariage – Julie & Franck">
+  <meta property="og:description" content="Toutes les infos : cérémonie, vin d'honneur, RSVP, accès, hébergements et photos.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="ImageChateau.jpg">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Arapey:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- shared stylesheet --> 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <div class="brand">Julie & Franck</div>
+      <button class="hamb" aria-label="Ouvrir le menu" aria-expanded="false" id="hamb">☰</button>
+      <div class="nav-links" id="links">
+        <a href="index.html">Accueil</a>
+        <a href="#rsvp">Réponse</a>
+        <a href="infos.html">Informations</a>
+        <a href="hebergement.html">Hébergements</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="title-plaque">
+        <div class="sub">NOUS NOUS MARIONS</div>
+        <h1 class="names">Julie &amp; Franck</h1>
+        <div class="event-lines" id="eventLines"></div>
+      </div>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown" id="countdown" hidden>
+        <div class="box"><div class="num" id="d">00</div><div class="lbl">Jours</div></div>
+        <div class="box"><div class="num" id="h">00</div><div class="lbl">Heures</div></div>
+        <div class="box"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
+        <div class="box"><div class="num" id="s">00</div><div class="lbl">Sec.</div></div>
+      </div>
+
+      <div class="after-count">
+        <a class="btn btn-primary" id="mapsBtn" target="_blank" rel="noreferrer">Aller au Château</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP (replaced: now handled by local endpoint via JS) -->
+  <section id="rsvp">
+    <div class="container">
+      <h2 style="font-family:'Great Vibes',cursive;font-size:42px;color:var(--primary);margin:0 0 6px;text-align:center">Réponse</h2>
+      <p class="rsvp-intro" style="text-align:center;max-width:700px;margin:6px auto 22px;color:var(--muted)">
+        Nous espérons que vous pourrez vous joindre à nous pour cette journée si importante. Nous vous remercions de nous indiquer votre présence ou votre absence avant le 1er février 💍<br>
+        Ps: vous pouvez ne remplir qu'un formulaire pour tous les invités de votre faire-part.
+      </p>
+
+      <div class="rsvp-card">
+        <!-- set action to Web3Forms and include access_key (replace with your key) -->
+        <form id="rsvpForm" method="POST" action="https://api.web3forms.com/submit" novalidate>
+          <!-- include your Web3Forms key here -->
+          <input type="hidden" name="access_key" value="7a664f29-9403-4c7f-a734-7968015dcfd7">
+          <input type="hidden" name="subject" value="RSVP – Mariage Julie & Franck">
+
+          <!-- Nom -->
+          <div>
+            <label for="name">Qui est-ce ? <span style="color:var(--primary)">*</span></label>
+            <input type="text" id="name" name="name" required placeholder="Prénom &amp; nom">
+          </div>
+
+          <!-- Email + téléphone -->
+          <div class="field-inline" style="display:grid;gap:14px">
+           <div>
+            <label for="email">Comment pouvons-nous vous recontacter ? <span style="color:var(--primary)">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="vous@example.com">
+            <input type="tel" id="phone" name="phone" required placeholder="+33 6 12 34 56 78">
+          </div>
+          </div>
+
+          <!-- Présence -->
+          <div>
+            <label for="attendance">Serez-vous présents ? <span style="color:var(--primary)">*</span></label>
+            <select id="attendance" name="attendance" required>
+              <option value="">Choisissez une option</option>
+              <option value="Oui, le samedi et le dimanche">Oui, le samedi et le dimanche</option>
+              <option value="Oui, mais seulement le samedi">Oui, mais seulement le samedi</option>
+              <option value="Non">Non, malheureusement</option>
+            </select>
+          </div>
+         
+          <!-- Autres invités adultes -->
+            <div id="adultGuestsWrapper">
+              <label>Répondez-vous pour un autre invité adulte ?</label>
+            
+              <div class="adult-guest-field">
+                <input type="text" name="adult_guest[]" placeholder="Prénom & nom">
+              </div>
+            </div>
+            
+           <button type="button" id="addAdultGuestBtn" class="btn btn-primary" style="display:inline-block; margin-top:12px;">
+              + Ajouter un adulte
+           </button>
+          
+        <!-- Invités enfants -->
+            <div id="childGuestsWrapper">
+              <label>Répondez-vous pour un invité enfant ?</label>
+            
+              <div class="child-guest-field" style="display:flex; gap:8px; align-items:center; margin-top:6px;">
+                <input type="text" name="child_guest_name[]" placeholder="Prénom & nom" style="flex:2;">
+                
+                <input type="number" 
+                      name="child_guest_age[]" 
+                      placeholder="Âge" 
+                      style="flex:1;" 
+                      min="0" 
+                      max="17" 
+                      step="1"
+                      oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null"> 
+              </div>
+            </div>
+            
+            <button type="button" id="addChildGuestBtn" class="btn btn-primary btn-left" style="margin-top:12px;">
+              + Ajouter un enfant
+            </button>
+
+          <!-- Allergies / régimes -->
+          <div>
+            <label for="diet">Avez vous des allergies alimentaires ou un régime particulier ?</label>
+            <textarea id="diet" name="diet" placeholder="Ex : végétarien, halal, casher, sans alcool…"></textarea>
+          </div>
+
+          <!-- Message libre -->
+          <div>
+            <label for="message">Voulez vous nous laissez un message ? (optionnel)</label>
+            <textarea id="message" name="message" placeholder="Un petit mot si vous en avez envie 💌"></textarea>
+          </div>
+
+          <div style="font-size:0.85rem; color:var(--primary); margin-bottom:12px;">
+            * Champs obligatoires
+          </div>
+
+          <div style="text-align:center;margin-top:14px;">
+            <button type="submit" class="btn btn-primary">Envoyer ma réponse</button>
+            <div class="note" id="rsvpStatus" style="font-size:.85rem;color:var(--muted);margin-top:6px"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOS section removed from this page; moved to infos.html -->
+</main>
+
+<footer>
+  <div class="container" id="footerTxt">Château de la Reynerie • 63580 Le Vernet-Chaméane</div>
+</footer>
+
+<!-- shared script (guards DOM writes when elements are absent) -->
+<script src="script.js"></script>
+</body>
+</html>
